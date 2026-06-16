@@ -28,6 +28,15 @@ These rules apply to any work in this repository, regardless of the specific tas
 - Handle errors
 - Be secure when writing code. Evaluate for OWASP top 10 vulnerabilities.
   
+### Supply chain & CI security
+These are policy requirements; choose whatever tooling fits the codebase (don't hard-code specific tools here).
+- **Dependency pinning.** Pin every third-party dependency to an immutable identifier — never a floating tag such as `latest`, `main`, or an unpinned major. Pin CI/automation actions to commit digests and container base images by digest. The pipeline must fail if a floating reference is introduced.
+- **Minimum release age (cooldown).** Automated dependency updates must observe a cooldown so a version is only adopted once it has been published for at least 7 days — newly released (possibly compromised, soon-to-be-yanked) versions are not pulled in immediately. Security-advisory updates are exempt and may land right away.
+- **Automated updates.** Dependency updates are managed by automated update PRs covering every ecosystem the repo uses; keep that coverage in sync when a new ecosystem is added.
+- **SBOM.** Each released build produces a Software Bill of Materials (SBOM) that is distributed with the artifact (attached to the build/release and verifiable from the published image).
+- **Scan reports.** SAST, DAST, and container-image scan results are captured as machine-readable reports retained with the CI run; HIGH/CRITICAL findings fail the pipeline, lower-severity findings are reported.
+- **Provenance & signing.** Released artifacts carry build provenance and are signed so consumers can verify origin before deploying.
+
 ### Environment
 - OS: Fedora Linux
 - GitHub CLI (`gh`) is available and should be used for GitHub operations (PRs, issues, checks, releases, etc.).
