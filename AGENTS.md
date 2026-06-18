@@ -29,7 +29,7 @@ These rules apply to any work in this repository, regardless of the specific tas
 - Be secure when writing code. Evaluate for OWASP top 10 vulnerabilities.
   
 ### Supply chain & CI security
-These are policy requirements; choose whatever tooling fits the codebase (don't hard-code specific tools here).
+These are policy requirements; choose whatever tooling fits the codebase (don't hard-code specific tools here). These do not apply to repositories that do not have CI or a pipeline.
 - **Dependency pinning.** Pin every third-party dependency to an immutable identifier — never a floating tag such as `latest`, `main`, or an unpinned major. Pin CI/automation actions to commit digests and container base images by digest. The pipeline must fail if a floating reference is introduced.
 - **Minimum release age (cooldown).** Automated dependency updates must observe a cooldown so a version is only adopted once it has been published for at least 7 days — newly released (possibly compromised, soon-to-be-yanked) versions are not pulled in immediately. Security-advisory updates are exempt and may land right away.
 - **Automated updates.** Dependency updates are managed by automated update PRs covering every ecosystem the repo uses; keep that coverage in sync when a new ecosystem is added.
